@@ -188,6 +188,9 @@
 .card-grid .card b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 6px; }
 @media (max-width: 700px) { .card-grid { grid-template-columns: 1fr; } }
 
+
+.skip { position: absolute; left: -9999px; top: 0; background: var(--amber); color: #08111f; padding: 10px 14px; font-family: var(--mono); font-size: 12px; z-index: 100; }
+.skip:focus { left: 12px; top: 12px; }
 </style>
 </head>
 <body>
@@ -196,6 +199,7 @@
   <div class="wrap nav-in">
     <a class="mark" href="index.html">本初<em>吸引子</em></a>
     <nav class="nav-links" aria-label="章節">
+      <a href="start.html">導覽</a>
       <a href="#observation">觀察</a>
       <a href="#claim">主張</a>
       <a href="#protocol">方案</a>
@@ -224,7 +228,8 @@
           <span>提案——尚未執行</span>
         </div>
         <div class="actions">
-          <a class="btn solid" href="../files/primordial-attractor-protocol.md">閱讀研究方案</a>
+          <a class="btn solid" href="start.html">從這裡開始</a>
+          <a class="btn" href="../files/primordial-attractor-protocol.md">閱讀研究方案</a>
           <a class="btn" href="#object">定義</a>
         </div>
       </div>
