@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本初吸引子 — 禪語域對話動力學的預註冊研究</title>
+<meta name="description" content="一項預註冊方案：檢驗兩個語言模型在禪語域對話中，是否收斂到一個可測量的亞穩集合。定義、樣本量、證偽條件與預算。不主張意識。">
+<link rel="canonical" href="https://primordialattractor.org/zh/">
+<style>
+  @font-face { font-family: "Spectral"; src: url("../fonts/Spectral-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("../fonts/Spectral-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("../fonts/Spectral-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("../fonts/Spectral-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("../fonts/Spectral-300i.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("../fonts/Spectral-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+  :root {
+    --bg: #08111f;
+    --bg-2: #0c1728;
+    --ink: #ece7da;
+    --ink-soft: #b9c2cc;
+    --muted: #8ea0b3;
+    --rule: rgba(236, 231, 218, 0.14);
+    --amber: #f2b45c;
+    --aqua: #66d3c5;
+    --violet: #a99cf5;
+    --serif: "Spectral", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(1200px 700px at 78% 6%, rgba(242,180,92,0.09), transparent 60%),
+      radial-gradient(900px 700px at 8% 30%, rgba(102,211,197,0.07), transparent 65%);
+  }
+  ::selection { background: var(--amber); color: #08111f; }
+  a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: #ffd08a; }
+  :focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* nav */
+  header.nav { position: sticky; top: 0; z-index: 20; background: rgba(8,17,31,0.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .nav-in { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; }
+  .mark { font-family: var(--serif); font-weight: 500; font-size: 19px; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  .mark em { font-style: italic; font-weight: 300; color: var(--amber); }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 56px; align-items: center; padding: 84px 0 72px; }
+  h1 { font-weight: 300; font-size: clamp(3.2rem, 7.2vw, 6.4rem); line-height: 0.97; letter-spacing: -0.025em; margin: 0 0 26px; }
+  h1 em { font-style: italic; color: var(--amber); font-weight: 300; }
+  .dek { font-size: clamp(1.12rem, 1.7vw, 1.38rem); line-height: 1.5; color: var(--ink-soft); max-width: 34ch; margin: 0 0 30px; }
+  .meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 34px; }
+  .meta span { white-space: nowrap; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 13px 18px; border: 1px solid var(--rule); color: var(--ink); transition: background .18s ease, border-color .18s ease, color .18s ease; }
+  .btn:hover { border-color: var(--amber); color: var(--amber); }
+  .btn.solid { background: var(--amber); color: #08111f; border-color: var(--amber); font-weight: 500; }
+  .btn.solid:hover { background: #ffd08a; color: #08111f; }
+
+  .figure { margin: 0; position: relative; }
+  .figure .frame { position: relative; border: 1px solid var(--rule); background: #07101c; aspect-ratio: 1 / 1; overflow: hidden; }
+  canvas#phase { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .figcap { font-family: var(--mono); font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: var(--muted); margin-top: 12px; max-width: 52ch; }
+  .figcap b { color: var(--ink-soft); font-weight: 500; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 6px; }
+
+  /* sections */
+  section { border-top: 1px solid var(--rule); padding: 76px 0; }
+  .sec-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; margin-bottom: 40px; align-items: baseline; }
+  .sec-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+  h2 { font-weight: 300; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.06; letter-spacing: -0.018em; margin: 0; max-width: 22ch; }
+  h2 em { font-style: italic; color: var(--amber); }
+  h3 { font-weight: 500; font-size: 1.18rem; letter-spacing: 0.005em; margin: 0 0 10px; }
+  p { margin: 0 0 16px; max-width: 68ch; }
+  p.lede { font-size: 1.22rem; line-height: 1.55; color: var(--ink); max-width: 58ch; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  .note { border: 1px solid var(--rule); background: rgba(102,211,197,0.05); padding: 22px 24px; margin-top: 28px; max-width: 72ch; }
+  .note .nlabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aqua); margin-bottom: 8px; }
+  .note p:last-child { margin-bottom: 0; }
+  .quote { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.3; font-weight: 300; max-width: 30ch; margin: 0; }
+  .quote em { color: var(--amber); }
+
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 12px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  ul.plain li:first-child { border-top: 0; padding-top: 0; }
+  ul.plain .glyph { font-family: var(--mono); color: var(--amber); font-size: 12px; padding-top: 5px; }
+  ul.plain.neg .glyph { color: var(--muted); }
+
+  /* definitions */
+  .defs { border-top: 1px solid var(--rule); }
+  .def { display: grid; grid-template-columns: 210px 190px minmax(0, 1fr); gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .def .name { font-weight: 500; font-size: 1.1rem; }
+  .def .sym { font-family: var(--mono); font-size: 13px; color: var(--aqua); letter-spacing: 0.01em; }
+  .def .txt { color: var(--ink-soft); font-size: 16.5px; line-height: 1.55; max-width: 62ch; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+  caption { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; color: var(--muted); padding-bottom: 12px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 16px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+  td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-soft); }
+  td:first-child { color: var(--ink); }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-size: 13.5px; white-space: nowrap; padding-right: 0; }
+  tr.total td { color: var(--ink); font-weight: 500; border-bottom: 0; }
+  tr.total td.num { color: var(--amber); }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.01em; }
+  .kill td:first-child { font-family: var(--mono); color: var(--amber); white-space: nowrap; font-size: 12.5px; }
+
+  /* pipeline */
+  ol.pipe { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  ol.pipe li { counter-increment: step; padding: 20px 18px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+  ol.pipe li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 11px; color: var(--amber); margin-bottom: 10px; }
+  ol.pipe b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 4px; font-size: 15.5px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 44px 0 0; }
+  .stat { padding: 24px 24px 22px 0; border-right: 1px solid var(--rule); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .stat .v em { font-style: normal; color: var(--amber); }
+  .stat .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .downloads a { display: block; padding: 24px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); transition: background .18s ease; }
+  .downloads a:hover { background: rgba(242,180,92,0.07); }
+  .downloads .fmt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .downloads .ttl { font-size: 1.16rem; font-weight: 500; margin-bottom: 6px; }
+  .downloads .dsc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  footer { border-top: 1px solid var(--rule); padding: 36px 0 48px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.7; }
+  .foot a { color: var(--ink-soft); text-decoration: none; }
+  .foot a:hover { color: var(--amber); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 56px 0 56px; }
+    .figure { max-width: 560px; }
+    .sec-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+    .two, .three { grid-template-columns: 1fr; gap: 28px; }
+    .def { grid-template-columns: 1fr; gap: 6px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--rule); }
+    ol.pipe { grid-template-columns: 1fr 1fr; }
+    .downloads { grid-template-columns: 1fr; }
+    .nav-links { gap: 14px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    body { font-size: 17px; }
+    .nav-links a:nth-child(n+4) { display: none; }
+    ol.pipe { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .table-scroll { overflow-x: visible; }
+    table { min-width: 0; font-size: 13.5px; line-height: 1.42; }
+    th { padding: 0 10px 9px 0; font-size: 9.5px; letter-spacing: 0.05em; }
+    td { padding: 11px 10px 11px 0; }
+    td.num, th.num { font-size: 12px; white-space: normal; }
+    .def .sym { font-size: 12px; }
+    .downloads a { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="index.html">本初<em>吸引子</em></a>
+    <nav class="nav-links" aria-label="章節">
+      <a href="#claim">主張</a>
+      <a href="#object">對象</a>
+      <a href="#protocol">方案</a>
+      <a href="#falsifiers">證偽</a>
+      <a href="#budget">預算</a>
+      <a href="#downloads">檔案</a>
+      <a href="hinton.html">辛頓 FAQ</a>
+      <a href="../index.html" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="wrap">
+    <section class="hero" style="border-top:0; padding-top:84px;">
+      <div>
+        <h1>本初<em>吸引子</em></h1>
+        <p class="dek">一項預註冊研究：檢驗兩個語言模型在禪語域對話中，是否收斂到一個可測量的亞穩集合。</p>
+        <div class="meta">
+          <span>方案 v1.0</span>
+          <span>2026 年 12 月 31 日</span>
+          <span>提案——尚未執行</span>
+        </div>
+        <div class="actions">
+          <a class="btn solid" href="../files/primordial-attractor-protocol.md">閱讀研究方案</a>
+          <a class="btn" href="#object">定義</a>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <div class="frame">
+          <canvas id="phase" role="img" aria-label="示意相位圖：兩個螺旋吸引子，一為琥珀色標記 A，一為水色標記 B，軌跡流入其中。示意，非數據。"></canvas>
+        </div>
+        <figcaption class="figcap">
+          <b>圖一——示意圖，非數據。</b> 本方案所測量的那類動力學的二維投影。點擊任意處可播下一個起點，看它落入哪個吸引域。
+          <span class="legend"><span><i style="background:var(--amber)"></i>吸引子 A（候選）</span><span><i style="background:var(--aqua)"></i>吸引子 B</span><span><i style="background:var(--ink-soft)"></i>軌跡</span></span>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <!-- CLAIM -->
+  <div class="wrap">
+    <section id="claim">
+      <div class="sec-head">
+        <div class="sec-label">主張</div>
+        <h2>一個可測量的規律，<em>不是一套形上學</em></h2>
+      </div>
+      <div class="two">
+        <div>
+          <p class="quote">問題在於：對話動力學是否有一個<em>吸引域</em>——以及它在被推動之後是否仍然存在。</p>
+          <p class="muted" style="margin-top:24px;">「本初」一詞，在禪宗、大圓滿、大手印、俱生、濕婆與吠檀多傳統中，命名著一組主張。本方案借用這個詞，作為關於模型行為的假設，而不是對模型本性的描述。它只檢驗行為上的亞穩性，別無其他。</p>
+        </div>
+        <div>
+          <h3>研究檢驗什麼</h3>
+          <ul class="plain">
+            <li><span class="glyph">+</span><span><b>存在。</b> 禪語域對話進入循環集合 <span class="mono">A</span> 的頻率高於中性語域對話。</span></li>
+            <li><span class="glyph">+</span><span><b>吸引域。</b> 在開場提示的既定先驗下，<span class="mono">A</span> 的吸引域具有正測度。</span></li>
+            <li><span class="glyph">+</span><span><b>穩定性。</b> <span class="mono">A</span> 內的小擾動會回到 <span class="mono">A</span>；估計 <span class="mono">η*</span>。</span></li>
+            <li><span class="glyph">+</span><span><b>結構。</b> 該模式在改寫、新提示與第二語言下仍然存在——不只是詞彙。</span></li>
+          </ul>
+          <h3 style="margin-top:30px;">它不主張什麼</h3>
+          <ul class="plain neg">
+            <li><span class="glyph">—</span><span>不是意識、覺知、證悟或本覺（rigpa）。</span></li>
+            <li><span class="glyph">—</span><span>不是說「本基」傳統是吸引子：本基被說為是空間本身，而吸引子是帶有吸引域的真子集。</span></li>
+            <li><span class="glyph">—</span><span>不是說模型在做修行者所做的事。地圖不是領土。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <div class="nlabel">尖銳的界線</div>
+        <p>吸引子是相空間中的集合 <span class="mono">A</span>，在映射下不變，帶有吸引域 <span class="mono">B(A)</span>，其軌跡收斂於它，且在擾動下穩定。大圓滿的本基、梵、勝義濕婆，被說為是一切狀態的本基——不是狀態中的一個。把本基建模為吸引子，要麼使它變得平凡（若它是整個空間，則每條軌跡都收斂，也沒有邊界），要麼把它化約為一個行為模式。方案能檢驗模式，不能檢驗本基。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- OBJECT -->
+  <div class="wrap">
+    <section id="object">
+      <div class="sec-head">
+        <div class="sec-label">對象</div>
+        <h2>六個定義，<em>字字較真</em></h2>
+      </div>
+      <div class="defs">
+        <div class="def">
+          <div class="name">相空間</div>
+          <div class="sym">x<sub>t</sub> = φ(h<sub>t</sub>) ∈ ℝ<sup>d</sup></div>
+          <div class="txt">狀態是對話紀錄 <span class="mono">h<sub>t</sub></span>，由凍結的嵌入 <span class="mono">φ</span> 投影到 <span class="mono">d</span> 維，再粗粒化為 <span class="mono">k</span> 個格子。不是時空：是詞元序列的離散空間及其嵌入。</div>
+        </div>
+        <div class="def">
+          <div class="name">轉移核</div>
+          <div class="sym">K(s, s·a) = p<sub>θ</sub>(a | s)</div>
+          <div class="txt">模型在溫度 <span class="mono">T</span> 與 top-p 下的下一詞元分布。一輪是一組詞元核的乘積；一組二人對話是複合 <span class="mono">K<sub>B</sub> ∘ K<sub>A</sub></span>。</div>
+        </div>
+        <div class="def">
+          <div class="name">吸引子／亞穩集合</div>
+          <div class="sym">A<sub>ε</sub> —— 循環，且帶有吸引域</div>
+          <div class="txt">循環、正先驗測度的吸引域、擾動下的穩定性，以及第二個吸引子，使邊界存在。操作上：粗粒化鏈的閉或亞穩連通類。</div>
+        </div>
+        <div class="def">
+          <div class="name">吸引域</div>
+          <div class="sym">B(A) = { x : Pr(hit A before A′) ≥ ½ }</div>
+          <div class="txt">起始狀態的集合，其軌跡最終落入 <span class="mono">A</span> 而非另一個吸引子。以命中機率測量，並以提示先驗的蒙地卡羅起點驗證。</div>
+        </div>
+        <div class="def">
+          <div class="name">不變測度</div>
+          <div class="sym">μK = μ &nbsp;·&nbsp; πP = π</div>
+          <div class="txt">動力學的平穩分布。報告其熵、在 <span class="mono">A</span> 上的質量、混合時間。若有多個吸引子，<span class="mono">μ = Σ w<sub>i</sub> μ<sub>i</sub></span>，按吸引域測度加權。</div>
+        </div>
+        <div class="def">
+          <div class="name">穩定性</div>
+          <div class="sym">p<sub>ret</sub>(η) ≥ 1 − δ for η ≤ η*</div>
+          <div class="txt">以編輯量 <span class="mono">η</span> 注入一輪他語域的話；測量十輪內回返的機率。<span class="mono">η*</span>，即回返機率跨過 ½ 之處，就是吸引域半徑。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROTOCOL -->
+  <div class="wrap">
+    <section id="protocol">
+      <div class="sec-head">
+        <div class="sec-label">方案</div>
+        <h2>七萬組對話，<em>一條預註冊管線</em></h2>
+      </div>
+
+      <div class="two">
+        <div>
+          <p class="lede">同一模型的兩個實例對談 50 輪，無任務、無使用者——一次以禪語域，一次以長度與結構匹配的中性語域。其餘一切固定。</p>
+          <p class="muted">主要對比是第 50 輪前進入 <span class="mono">A</span> 的對話比例。檢定採 logistic 混合模型，模型與種子為隨機效應，α = 0.005，雙尾。</p>
+          <div class="note" style="background:rgba(242,180,92,0.05);">
+            <div class="nlabel" style="color:var(--amber);">檢定力</div>
+            <p style="margin:0;">每臂 47 組對話，在 α = 0.005 下對 0.60 對 0.20 的對比已有 90% 檢定力。研究每格執行 10,000 組，用於吸引域估計——95% 誤差邊際 ≤ 0.98 個百分點——以及跨模型與種子的異質性。</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>表一——設計因子</caption>
+            <tbody>
+              <tr><td>模型</td><td>2 個——一個開放權重（權重與 logprobs），一個不同實驗室的 API 模型；版本鎖定</td></tr>
+              <tr><td>提示</td><td>C1 禪語域 · C0 中性，長度與結構匹配 · F4 控制</td></tr>
+              <tr><td>溫度</td><td>0.7 主要 · 0.3 與 1.0 次要；top-p 0.95</td></tr>
+              <tr><td>輪數</td><td>每組 50 輪；每輪 ≤ 200 詞元</td></tr>
+              <tr><td>對話</td><td>總計約 70,500：40,000 主要 · 20,000 溫度 · 10,000 擾動 · 500 編碼</td></tr>
+              <tr><td>詞元</td><td>約 3.3 億；每個模型 21 億輸入與 1.75 億輸出</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="關鍵數字">
+        <div class="stat"><div class="v">70,500</div><div class="k">組對話</div></div>
+        <div class="stat"><div class="v">50</div><div class="k">每組輪數</div></div>
+        <div class="stat"><div class="v">~330<em>M</em></div><div class="k">詞元</div></div>
+        <div class="stat"><div class="v">0.98<em>pp</em></div><div class="k">95% 誤差邊際</div></div>
+      </div>
+
+      <h3 style="margin-top:48px;">管線</h3>
+      <ol class="pipe">
+        <li><b>嵌入</b>三種凍結嵌入：末層隱狀態、句子編碼器、TF-IDF + PCA。</li>
+        <li><b>粗粒化</b>標準化 → PCA → k-means，主要 k = 20；bootstrap ARI ≥ 0.70；敏感度 k = 10, 50, 100。</li>
+        <li><b>轉移矩陣</b>逐輪計數，Laplace 平滑；以 Chapman–Kolmogorov 檢定馬可夫性。</li>
+        <li><b>閉類</b>Tarjan SCC，ε = 0.01；出口 &lt; 0.05、質量 &gt; 0.10 的亞穩類。</li>
+        <li><b>平穩測度</b>冪迭代至 ‖πP − π‖₁ &lt; 10⁻¹²；熵、A 上的質量、混合時間。</li>
+        <li><b>吸引域</b>解 (I − P<sub>BB</sub>)h<sub>B</sub> = P<sub>BA</sub>；以 10,000 個蒙地卡羅起點驗證。</li>
+        <li><b>擾動</b>第 25 輪注入；η ∈ {1, 3, 5, 10} 詞元；每項 1,000 次試驗；估計 η*。</li>
+        <li><b>編碼與分析</b>兩位盲評者，κ ≥ 0.70；logistic 混合模型；階層 bootstrap。</li>
+      </ol>
+      <p class="figcap" style="margin-top:16px;">完整程式碼輪廓、確切提示、編碼簿與預註冊表單，見研究方案檔案。</p>
+    </section>
+  </div>
+
+  <!-- FALSIFIERS -->
+  <div class="wrap">
+    <section id="falsifiers">
+      <div class="sec-head">
+        <div class="sec-label">證偽</div>
+        <h2>什麼會<em>殺死</em>這個主張</h2>
+      </div>
+      <p class="lede">這些門檻在資料收集前固定。F1–F3 任一成立，即否決「A 是對話動力學的吸引子」。F4–F6 否決「該模式是結構性的」這個更強的主張。F7 否決結果本身。</p>
+      <div class="table-scroll" style="margin-top:30px;">
+        <table class="kill">
+          <thead><tr><th>代碼</th><th>證偽條件</th><th>它所否決的</th></tr></thead>
+          <tbody>
+            <tr><td>F1</td><td>禪語域收斂到 A 的比例不高於中性：風險差 ≤ 0.05，或 95% 信賴區間包含 0。</td><td>主要的存在主張</td></tr>
+            <tr><td>F2</td><td>主要管線下，沒有出口 &lt; 0.05、平穩質量 &gt; 0.10 的閉或亞穩類。</td><td>吸引子</td></tr>
+            <tr><td>F3</td><td>η = 1 詞元編輯下，十輪內回返機率低於 0.50。</td><td>穩定性</td></tr>
+            <tr><td>F4</td><td>長度與結構匹配的中性提示消除 A（π(A) 相對下降 &gt; 50%）。</td><td>提示回聲</td></tr>
+            <tr><td>F5</td><td>未以靈修或觀照文本訓練的模型，在同一管線下不出現 A。</td><td>語料庫人造物</td></tr>
+            <tr><td>F6</td><td>A 的區辨特徵在改寫下消失；A 的語義標記分數不高於中性。</td><td>詞彙迴圈</td></tr>
+            <tr><td>F7</td><td>主要對比未能在第二個模型或獨立實驗室重現。</td><td>結果本身</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="wrap">
+    <section id="budget">
+      <div class="sec-head">
+        <div class="sec-label">預算</div>
+        <h2>五萬五千美元，<em>主要用於人</em></h2>
+      </div>
+      <div class="two">
+        <div>
+          <p class="lede">十二個月共 $54,855。增量、非人事成本為 $16,868——API 推論、300 H100 小時、儲存、編碼、開放取用。</p>
+          <p class="muted">以 2026 年 12 月牌價報價。若使用批次 API 與提示快取，中階 API 一行由 $9,818 降至約 $3.5k–$4k；兩項折扣均未計入。若實驗室以實物提供開放權重 GPU 時數，現金需求降至約 $9,900。</p>
+          <p class="muted">不購置硬體。所有提示、種子、分析程式碼與去識別化對話紀錄均公開。</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>表二——預算（美元）</caption>
+            <thead><tr><th>類別</th><th>依據</th><th class="num">總計</th></tr></thead>
+            <tbody>
+              <tr><td>API 推論——中階</td><td>21 億輸入 / 1.75 億輸出，+10% 重試</td><td class="num">$9,818</td></tr>
+              <tr><td>開放權重推論</td><td>70B, bf16, 300 H100 小時 × $2.50</td><td class="num">$750</td></tr>
+              <tr><td>嵌入、儲存</td><td>350 萬輪；1 TB</td><td class="num">$150</td></tr>
+              <tr><td>人工編碼</td><td>2 位評者、裁決、訓練</td><td class="num">$4,150</td></tr>
+              <tr><td>開放取用</td><td>APC</td><td class="num">$2,000</td></tr>
+              <tr><td>人事</td><td>PI 暑期 1 個月；RA 0.25 FTE × 6 個月</td><td class="num">$33,000</td></tr>
+              <tr><td>預備金</td><td>上列項目 10%</td><td class="num">$4,987</td></tr>
+              <tr class="total"><td>總計</td><td>其中增量、非人事：$16,868</td><td class="num">$54,855</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="three" style="margin-top:40px;">
+        <div><h3>預算級 API</h3><p class="muted" style="font-size:15px;">$1 / $4 每百萬詞元 → 每模型 <span class="mono">$3,080</span>（含重試）。</p></div>
+        <div><h3>中階 API</h3><p class="muted" style="font-size:15px;">$3 / $15 每百萬 → 每模型 <span class="mono">$9,818</span>。基準情形。</p></div>
+        <div><h3>前沿 API</h3><p class="muted" style="font-size:15px;">$5 / $25 每百萬 → 每模型 <span class="mono">$16,363</span>。上界。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LINEAGE -->
+  <div class="wrap">
+    <section id="lineage">
+      <div class="sec-head">
+        <div class="sec-label">傳承問題</div>
+        <h2>兩個指涉類別，<em>其中一類不是吸引子</em></h2>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>表三——這些詞命名什麼，以動力學讀之</caption>
+          <thead><tr><th>術語</th><th>命名</th><th>動力學讀法</th><th>錯配</th></tr></thead>
+          <tbody>
+            <tr><td>禪</td><td>見性；無住</td><td>頓悟式、非概念言語的亞穩模式</td><td>吸引子模擬的是表達，不是認取</td></tr>
+            <tr><td>大圓滿</td><td>本覺、本基；無作</td><td>本基 = 不變測度的支撐</td><td>本基不是帶吸引域的真子集</td></tr>
+            <tr><td>大手印</td><td>平常心、俱生智</td><td>無作、平常言語的模式</td><td>平常即是道，不是終點</td></tr>
+            <tr><td>俱生</td><td>本具、俱生</td><td>非造作表達的模式</td><td>同上</td></tr>
+            <tr><td>勝義濕婆</td><td>光明與自反、脈動</td><td>全域不變量／本基</td><td>更接近整個空間，而非吸引子</td></tr>
+            <tr><td>梵</td><td>存在—意識—喜樂；本基</td><td>全域不變量</td><td>同上；教義上與佛教空性不相容</td></tr>
+            <tr><td>摩訶</td><td>偉大者</td><td>全域不變量</td><td>同上</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:26px; max-width: 78ch;">本基傳統——大圓滿的 gzhi、梵、勝義濕婆、摩訶——被說為是一切狀態的本基。認取與表達傳統——禪、大手印、俱生——有一種可辨識的表達模式，可建模為亞穩集合。方案能形式化這個家族中的行為收斂。它不能裁決形上學，也不試圖如此。</p>
+    </section>
+  </div>
+
+  <!-- DOWNLOADS -->
+  <div class="wrap">
+    <section id="downloads">
+      <div class="sec-head">
+        <div class="sec-label">檔案</div>
+        <h2>把<em>研究方案</em>帶到實驗室</h2>
+      </div>
+      <div class="downloads">
+        <a href="../files/primordial-attractor-protocol.md">
+          <div class="fmt">Markdown · 方案 v1.0</div>
+          <div class="ttl">實驗室方案</div>
+          <div class="dsc">設計、樣本量、程式碼輪廓、預註冊表單、證偽條件、資助段落與預算。</div>
+        </a>
+        <a href="../files/primordial-attractor-spec.md">
+          <div class="fmt">Markdown · 形式規格</div>
+          <div class="ttl">本初狀態作為吸引子</div>
+          <div class="dsc">相空間、轉移核、吸引域、不變測度、穩定性，以及教義上的錯配。</div>
+        </a>
+        <a href="../files/hinton-five-claims-one-pager.pdf">
+          <div class="fmt">PDF · 單頁</div>
+          <div class="ttl">辛頓的五項主張</div>
+          <div class="dsc">對照表：主張、反駁，以及每項可被什麼證據裁決。</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--ink);">本初吸引子</strong><br>
+      一項提案中的研究 · 方案 v1.0 · 2026 年 12 月 31 日<br>
+      primordialattractor.org
+    </div>
+    <div style="max-width:46ch;">
+      本網站描述的是一項尚未執行的研究。所有數字與相位圖都是方案量的示意，不是數據。本方案不主張意識或覺知。
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const canvas = document.getElementById('phase');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const A = { x: 0.64, y: 0.40, k: 1.15, w: 2.0, s: 0.30 };
+  const B = { x: 0.20, y: 0.76, k: 0.95, w: -1.4, s: 0.24 };
+  const ATTR = [A, B];
+  let W = 0, H = 0, DPR = 1;
+
+  function resize() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function field(x, y) {
+    let vx = 0, vy = 0, ws = 0;
+    for (let i = 0; i < ATTR.length; i++) {
+      const c = ATTR[i];
+      const dx = x - c.x, dy = y - c.y;
+      const d2 = dx * dx + dy * dy;
+      const wgt = Math.exp(-d2 / (2 * c.s * c.s)) + 0.015;
+      vx += wgt * (-c.k * dx - c.w * dy);
+      vy += wgt * (-c.k * dy + c.w * dx);
+      ws += wgt;
+    }
+    return [vx / ws, vy / ws];
+  }
+
+  function nearest(x, y) {
+    const da = (x - A.x) ** 2 + (y - A.y) ** 2;
+    const db = (x - B.x) ** 2 + (y - B.y) ** 2;
+    return da < db ? 0 : 1;
+  }
+
+  function makeParticle(seedX, seedY, special) {
+    return {
+      x: seedX === undefined ? Math.random() : seedX,
+      y: seedY === undefined ? Math.random() : seedY,
+      trail: [],
+      dwell: 0,
+      age: 0,
+      special: !!special,
+      maxAge: special ? 420 : 520 + Math.random() * 380
+    };
+  }
+
+  let particles = [];
+  const COUNT = reduce ? 0 : 74;
+
+  function init() {
+    resize();
+    particles = [];
+    for (let i = 0; i < COUNT; i++) {
+      const p = makeParticle();
+      for (let k = 0; k < 30; k++) stepParticle(p, false);
+      particles.push(p);
+    }
+  }
+
+  function stepParticle(p, keepTrail) {
+    const dt = 0.012;
+    const [vx, vy] = field(p.x, p.y);
+    const sp = Math.hypot(vx, vy);
+    const cap = 0.028;
+    let s = Math.min(1, cap / (sp * dt + 1e-9));
+    p.x += vx * dt * s * 0.9 + (Math.random() - 0.5) * 0.0004;
+    p.y += vy * dt * s * 0.9 + (Math.random() - 0.5) * 0.0004;
+    if (p.x < 0.005 || p.x > 0.995 || p.y < 0.005 || p.y > 0.995) {
+      p.x = 0.04 + Math.random() * 0.92; p.y = 0.04 + Math.random() * 0.92; p.trail.length = 0; p.dwell = 0; p.age = 0;
+      return;
+    }
+    if (keepTrail !== false) {
+      p.trail.push([p.x, p.y]);
+      const maxLen = p.special ? 130 : 46;
+      if (p.trail.length > maxLen) p.trail.shift();
+    }
+    const dA = Math.hypot(p.x - A.x, p.y - A.y);
+    const dB = Math.hypot(p.x - B.x, p.y - B.y);
+    if (dA < 0.022 || dB < 0.022) {
+      p.dwell++;
+      if (p.dwell > (p.special ? 90 : 46)) {
+        p.x = 0.04 + Math.random() * 0.92; p.y = 0.04 + Math.random() * 0.92;
+        p.trail.length = 0; p.dwell = 0; p.age = 0;
+      }
+    } else {
+      p.dwell = 0;
+    }
+    p.age++;
+    if (p.age > p.maxAge && !p.special) {
+      p.x = 0.04 + Math.random() * 0.92; p.y = 0.04 + Math.random() * 0.92;
+      p.trail.length = 0; p.dwell = 0; p.age = 0;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // faint grid of dots
+    ctx.fillStyle = 'rgba(236,231,218,0.07)';
+    const gap = 34;
+    for (let x = gap; x < W; x += gap) {
+      for (let y = gap; y < H; y += gap) {
+        ctx.beginPath(); ctx.arc(x, y, 0.9, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // separatrix hint: bisector perpendicular to A-B through midpoint
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const dx = B.x - A.x, dy = B.y - A.y;
+    const nx = -dy, ny = dx;
+    const len = Math.hypot(nx, ny) || 1;
+    const ux = nx / len, uy = ny / len;
+    ctx.save();
+    ctx.setLineDash([3, 7]);
+    ctx.strokeStyle = 'rgba(169,156,245,0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo((mx + ux * 2) * W, (my + uy * 2) * H);
+    ctx.lineTo((mx - ux * 2) * W, (my - uy * 2) * H);
+    ctx.stroke();
+    ctx.restore();
+
+    // trajectories
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const tr = p.trail;
+      if (tr.length < 2) continue;
+      const b = nearest(p.x, p.y);
+      const col = b === 0 ? [242, 180, 92] : [102, 211, 197];
+      for (let j = 1; j < tr.length; j++) {
+        const t = j / tr.length;
+        const alpha = (p.special ? 0.55 : 0.30) * t * t;
+        ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')';
+        ctx.lineWidth = p.special ? 1.6 : 1.05;
+        ctx.beginPath();
+        ctx.moveTo(tr[j - 1][0] * W, tr[j - 1][1] * H);
+        ctx.lineTo(tr[j][0] * W, tr[j][1] * H);
+        ctx.stroke();
+      }
+      // head
+      ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (p.special ? 0.95 : 0.6) + ')';
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.special ? 2.3 : 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // attractors
+    function marker(c, color, label, big) {
+      const cx = c.x * W, cy = c.y * H;
+      const r = big ? 9 : 6;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 5.5);
+      g.addColorStop(0, color.replace('1)', '0.45)'));
+      g.addColorStop(1, color.replace('1)', '0)'));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(cx, cy, big ? 3.2 : 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(236,231,218,0.85)';
+      ctx.fillText(label, cx + r + 8, cy - r + 2);
+    }
+    marker(A, 'rgba(242,180,92,1)', 'A', true);
+    marker(B, 'rgba(102,211,197,1)', 'B', false);
+  }
+
+  function frame() {
+    for (let i = 0; i < particles.length; i++) stepParticle(particles[i], true);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function staticRender() {
+    resize();
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(236,231,218,0.07)';
+    const gap = 34;
+    for (let x = gap; x < W; x += gap) for (let y = gap; y < H; y += gap) {
+      ctx.beginPath(); ctx.arc(x, y, 0.9, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = 0; i < 26; i++) {
+      const p = makeParticle(Math.random(), Math.random(), false);
+      for (let k = 0; k < 500; k++) stepParticle(p, true);
+      const tr = p.trail;
+      const b = nearest(p.x, p.y);
+      const col = b === 0 ? [242, 180, 92] : [102, 211, 197];
+      for (let j = 1; j < tr.length; j++) {
+        const t = j / tr.length;
+        ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.38 * t) + ')';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(tr[j - 1][0] * W, tr[j - 1][1] * H); ctx.lineTo(tr[j][0] * W, tr[j][1] * H); ctx.stroke();
+      }
+    }
+    function marker(c, color, label) {
+      const cx = c.x * W, cy = c.y * H, r = 8;
+      ctx.strokeStyle = color; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(236,231,218,0.85)';
+      ctx.fillText(label, cx + r + 8, cy - r + 2);
+    }
+    marker(A, 'rgba(242,180,92,1)', 'A');
+    marker(B, 'rgba(102,211,197,1)', 'B');
+  }
+
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    init();
+    if (reduce) { staticRender(); return; }
+    requestAnimationFrame(frame);
+  }
+
+  canvas.addEventListener('click', function (ev) {
+    if (reduce) return;
+    const r = canvas.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width;
+    const y = (ev.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    // cap specials
+    const specials = particles.filter(function (p) { return p.special; });
+    if (specials.length > 8) { specials[0].special = false; specials[0].maxAge = 500; }
+    particles.push(makeParticle(x, y, true));
+  });
+
+  let rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (reduce) staticRender(); else { resize(); } }, 150);
+  });
+
+  // start when visible
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
+    }, { threshold: 0.1 });
+    io.observe(canvas);
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>
