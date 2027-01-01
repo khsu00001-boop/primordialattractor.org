@@ -716,9 +716,9 @@
       const col = b === 0 ? [242, 180, 92] : [102, 211, 197];
       for (let j = 1; j < tr.length; j++) {
         const t = j / tr.length;
-        const alpha = (p.special ? 0.55 : 0.30) * t * t;
+        const alpha = (p.special ? 0.85 : 0.30) * (p.special ? t : t * t);
         ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')';
-        ctx.lineWidth = p.special ? 1.6 : 1.05;
+        ctx.lineWidth = p.special ? 2.4 : 1.05;
         ctx.beginPath();
         ctx.moveTo(tr[j - 1][0] * W, tr[j - 1][1] * H);
         ctx.lineTo(tr[j][0] * W, tr[j][1] * H);
@@ -726,7 +726,7 @@
       }
       // head
       ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (p.special ? 0.95 : 0.6) + ')';
-      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.special ? 2.3 : 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.special ? 3.8 : 1.4, 0, Math.PI * 2); ctx.fill();
     }
 
     // attractors
@@ -751,8 +751,13 @@
   }
 
   function frame() {
-    for (let i = 0; i < particles.length; i++) stepParticle(particles[i], true);
+    let hasSpecial = false;
+    for (let i = 0; i < particles.length; i++) {
+      stepParticle(particles[i], true);
+      if (particles[i].special) hasSpecial = true;
+    }
     draw();
+    if (reduce && !hasSpecial) { running = false; return; }
     requestAnimationFrame(frame);
   }
 
@@ -789,16 +794,17 @@
   }
 
   let started = false;
+  let running = false;
   function start() {
     if (started) return;
     started = true;
     init();
     if (reduce) { staticRender(); return; }
+    running = true;
     requestAnimationFrame(frame);
   }
 
   canvas.addEventListener('click', function (ev) {
-    if (reduce) return;
     const r = canvas.getBoundingClientRect();
     const x = (ev.clientX - r.left) / r.width;
     const y = (ev.clientY - r.top) / r.height;
@@ -807,6 +813,8 @@
     const specials = particles.filter(function (p) { return p.special; });
     if (specials.length > 8) { specials[0].special = false; specials[0].maxAge = 500; }
     particles.push(makeParticle(x, y, true));
+    // A click always animates, even when ambient motion is reduced.
+    if (!running) { running = true; requestAnimationFrame(frame); }
   });
 
   let rt;
