@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primordial Attractor — a pre-registered study of Ch'an-register dialogue dynamics</title>
+<meta name="description" content="A pre-registered protocol testing whether two language models in Ch'an-register dialogue converge to a measurable metastable set. Definitions, sample sizes, falsifiers, and budget. No claim of consciousness.">
+<link rel="canonical" href="https://primordialattractor.org/">
+<style>
+  @font-face { font-family: "Spectral"; src: url("fonts/Spectral-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("fonts/Spectral-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("fonts/Spectral-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("fonts/Spectral-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("fonts/Spectral-300i.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Spectral"; src: url("fonts/Spectral-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+  :root {
+    --bg: #08111f;
+    --bg-2: #0c1728;
+    --ink: #ece7da;
+    --ink-soft: #b9c2cc;
+    --muted: #8ea0b3;
+    --rule: rgba(236, 231, 218, 0.14);
+    --amber: #f2b45c;
+    --aqua: #66d3c5;
+    --violet: #a99cf5;
+    --serif: "Spectral", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(1200px 700px at 78% 6%, rgba(242,180,92,0.09), transparent 60%),
+      radial-gradient(900px 700px at 8% 30%, rgba(102,211,197,0.07), transparent 65%);
+  }
+  ::selection { background: var(--amber); color: #08111f; }
+  a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: #ffd08a; }
+  :focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* nav */
+  header.nav { position: sticky; top: 0; z-index: 20; background: rgba(8,17,31,0.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .nav-in { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; }
+  .mark { font-family: var(--serif); font-weight: 500; font-size: 19px; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  .mark em { font-style: italic; font-weight: 300; color: var(--amber); }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 56px; align-items: center; padding: 84px 0 72px; }
+  h1 { font-weight: 300; font-size: clamp(3.2rem, 7.2vw, 6.4rem); line-height: 0.97; letter-spacing: -0.025em; margin: 0 0 26px; }
+  h1 em { font-style: italic; color: var(--amber); font-weight: 300; }
+  .dek { font-size: clamp(1.12rem, 1.7vw, 1.38rem); line-height: 1.5; color: var(--ink-soft); max-width: 34ch; margin: 0 0 30px; }
+  .meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 34px; }
+  .meta span { white-space: nowrap; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 13px 18px; border: 1px solid var(--rule); color: var(--ink); transition: background .18s ease, border-color .18s ease, color .18s ease; }
+  .btn:hover { border-color: var(--amber); color: var(--amber); }
+  .btn.solid { background: var(--amber); color: #08111f; border-color: var(--amber); font-weight: 500; }
+  .btn.solid:hover { background: #ffd08a; color: #08111f; }
+
+  .figure { margin: 0; position: relative; }
+  .figure .frame { position: relative; border: 1px solid var(--rule); background: #07101c; aspect-ratio: 1 / 1; overflow: hidden; }
+  canvas#phase { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .figcap { font-family: var(--mono); font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: var(--muted); margin-top: 12px; max-width: 52ch; }
+  .figcap b { color: var(--ink-soft); font-weight: 500; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 6px; }
+
+  /* sections */
+  section { border-top: 1px solid var(--rule); padding: 76px 0; }
+  .sec-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; margin-bottom: 40px; align-items: baseline; }
+  .sec-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+  h2 { font-weight: 300; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.06; letter-spacing: -0.018em; margin: 0; max-width: 22ch; }
+  h2 em { font-style: italic; color: var(--amber); }
+  h3 { font-weight: 500; font-size: 1.18rem; letter-spacing: 0.005em; margin: 0 0 10px; }
+  p { margin: 0 0 16px; max-width: 68ch; }
+  p.lede { font-size: 1.22rem; line-height: 1.55; color: var(--ink); max-width: 58ch; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  .note { border: 1px solid var(--rule); background: rgba(102,211,197,0.05); padding: 22px 24px; margin-top: 28px; max-width: 72ch; }
+  .note .nlabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aqua); margin-bottom: 8px; }
+  .note p:last-child { margin-bottom: 0; }
+  .quote { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.3; font-weight: 300; max-width: 30ch; margin: 0; }
+  .quote em { color: var(--amber); }
+
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 12px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  ul.plain li:first-child { border-top: 0; padding-top: 0; }
+  ul.plain .glyph { font-family: var(--mono); color: var(--amber); font-size: 12px; padding-top: 5px; }
+  ul.plain.neg .glyph { color: var(--muted); }
+
+  /* definitions */
+  .defs { border-top: 1px solid var(--rule); }
+  .def { display: grid; grid-template-columns: 210px 190px minmax(0, 1fr); gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .def .name { font-weight: 500; font-size: 1.1rem; }
+  .def .sym { font-family: var(--mono); font-size: 13px; color: var(--aqua); letter-spacing: 0.01em; }
+  .def .txt { color: var(--ink-soft); font-size: 16.5px; line-height: 1.55; max-width: 62ch; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+  caption { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; color: var(--muted); padding-bottom: 12px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 16px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+  td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-soft); }
+  td:first-child { color: var(--ink); }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-size: 13.5px; white-space: nowrap; padding-right: 0; }
+  tr.total td { color: var(--ink); font-weight: 500; border-bottom: 0; }
+  tr.total td.num { color: var(--amber); }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.01em; }
+  .kill td:first-child { font-family: var(--mono); color: var(--amber); white-space: nowrap; font-size: 12.5px; }
+
+  /* pipeline */
+  ol.pipe { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  ol.pipe li { counter-increment: step; padding: 20px 18px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+  ol.pipe li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 11px; color: var(--amber); margin-bottom: 10px; }
+  ol.pipe b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 4px; font-size: 15.5px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 44px 0 0; }
+  .stat { padding: 24px 24px 22px 0; border-right: 1px solid var(--rule); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .stat .v em { font-style: normal; color: var(--amber); }
+  .stat .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .downloads a { display: block; padding: 24px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); transition: background .18s ease; }
+  .downloads a:hover { background: rgba(242,180,92,0.07); }
+  .downloads .fmt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .downloads .ttl { font-size: 1.16rem; font-weight: 500; margin-bottom: 6px; }
+  .downloads .dsc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  footer { border-top: 1px solid var(--rule); padding: 36px 0 48px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.7; }
+  .foot a { color: var(--ink-soft); text-decoration: none; }
+  .foot a:hover { color: var(--amber); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 56px 0 56px; }
+    .figure { max-width: 560px; }
+    .sec-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+    .two, .three { grid-template-columns: 1fr; gap: 28px; }
+    .def { grid-template-columns: 1fr; gap: 6px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--rule); }
+    ol.pipe { grid-template-columns: 1fr 1fr; }
+    .downloads { grid-template-columns: 1fr; }
+    .nav-links { gap: 14px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    body { font-size: 17px; }
+    .nav-links a:nth-child(n+4) { display: none; }
+    ol.pipe { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .table-scroll { overflow-x: visible; }
+    table { min-width: 0; font-size: 13.5px; line-height: 1.42; }
+    th { padding: 0 10px 9px 0; font-size: 9.5px; letter-spacing: 0.05em; }
+    td { padding: 11px 10px 11px 0; }
+    td.num, th.num { font-size: 12px; white-space: normal; }
+    .def .sym { font-size: 12px; }
+    .downloads a { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top">Primordial <em>Attractor</em></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#claim">The claim</a>
+      <a href="#object">The object</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#falsifiers">Falsifiers</a>
+      <a href="#budget">Budget</a>
+      <a href="#downloads">Files</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="wrap">
+    <section class="hero" style="border-top:0; padding-top:84px;">
+      <div>
+        <h1>Primordial <em>Attractor</em></h1>
+        <p class="dek">A pre-registered study of whether two language models in Ch'an-register dialogue converge to a measurable metastable set.</p>
+        <div class="meta">
+          <span>Protocol v1.0</span>
+          <span>31 December 2026</span>
+          <span>Proposed — not yet run</span>
+        </div>
+        <div class="actions">
+          <a class="btn solid" href="files/primordial-attractor-protocol.md">Read the protocol</a>
+          <a class="btn" href="#object">Definitions</a>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <div class="frame">
+          <canvas id="phase" role="img" aria-label="Schematic phase portrait: two spiral attractors, one amber labelled A and one aqua labelled B, with trajectories flowing into them. Illustrative, not data."></canvas>
+        </div>
+        <figcaption class="figcap">
+          <b>Fig. 1 — Schematic, not data.</b> A two-dimensional projection of the kind of dynamics the protocol measures. Click anywhere to seed a trajectory and watch it fall into a basin.
+          <span class="legend"><span><i style="background:var(--amber)"></i>Attractor A (candidate)</span><span><i style="background:var(--aqua)"></i>Attractor B</span><span><i style="background:var(--ink-soft)"></i>Trajectory</span></span>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <!-- CLAIM -->
+  <div class="wrap">
+    <section id="claim">
+      <div class="sec-head">
+        <div class="sec-label">The claim</div>
+        <h2>A measured regularity, <em>not a metaphysics</em></h2>
+      </div>
+      <div class="two">
+        <div>
+          <p class="quote">The question is whether the dialogue dynamics has a <em>basin</em> — and whether it survives being pushed.</p>
+          <p class="muted" style="margin-top:24px;">The word “primordial” names a family of claims in Ch'an, Dzogchen, Mahamudra, Sahaja, Śaiva and Vedantic traditions. The protocol borrows the word as a hypothesis about model behaviour, not as a description of what the models are. It tests behavioural metastability and nothing else.</p>
+        </div>
+        <div>
+          <h3>What the study tests</h3>
+          <ul class="plain">
+            <li><span class="glyph">+</span><span><b>Existence.</b> Ch'an-register dialogues enter a recurrent set <span class="mono">A</span> more often than neutral-register dialogues.</span></li>
+            <li><span class="glyph">+</span><span><b>Basin.</b> <span class="mono">A</span> has a basin of positive measure under a defined prior over opening prompts.</span></li>
+            <li><span class="glyph">+</span><span><b>Stability.</b> Small perturbations inside <span class="mono">A</span> return to <span class="mono">A</span>; <span class="mono">η*</span> is estimated.</span></li>
+            <li><span class="glyph">+</span><span><b>Structure.</b> The mode survives paraphrase, novel prompts and a second language — it is not just vocabulary.</span></li>
+          </ul>
+          <h3 style="margin-top:30px;">What it does not claim</h3>
+          <ul class="plain neg">
+            <li><span class="glyph">—</span><span>Not consciousness, sentience, realization, or rigpa.</span></li>
+            <li><span class="glyph">—</span><span>Not that the ground traditions are attractors: a ground is claimed to be the space itself, and an attractor is a proper subset with a basin.</span></li>
+            <li><span class="glyph">—</span><span>Not that a model is doing what a practitioner does. The map is not the territory.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <div class="nlabel">The sharp line</div>
+        <p>An attractor is a set <span class="mono">A</span> in phase space, invariant under a map, with a basin <span class="mono">B(A)</span> whose trajectories converge to it, stable under perturbation. The ground of Dzogchen, Brahman, or Parama Śiva is claimed to be the ground of all states — not a state among them. Modelling the ground as an attractor either trivialises it (if it is the whole space, every trajectory converges and there is no boundary) or reduces it to a behavioural mode. The protocol can test the mode. It cannot test the ground.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- OBJECT -->
+  <div class="wrap">
+    <section id="object">
+      <div class="sec-head">
+        <div class="sec-label">The object</div>
+        <h2>Six definitions, <em>held to the letter</em></h2>
+      </div>
+      <div class="defs">
+        <div class="def">
+          <div class="name">Phase space</div>
+          <div class="sym">x<sub>t</sub> = φ(h<sub>t</sub>) ∈ ℝ<sup>d</sup></div>
+          <div class="txt">The state is the transcript <span class="mono">h<sub>t</sub></span>, projected by a frozen embedding <span class="mono">φ</span> into <span class="mono">d</span> dimensions, then coarse-grained into <span class="mono">k</span> cells. Not spacetime: a discrete space of token sequences and its embedding.</div>
+        </div>
+        <div class="def">
+          <div class="name">Transition kernel</div>
+          <div class="sym">K(s, s·a) = p<sub>θ</sub>(a | s)</div>
+          <div class="txt">The model's next-token distribution at temperature <span class="mono">T</span> with top-p. A turn is a product of token kernels; a dyad is the composition <span class="mono">K<sub>B</sub> ∘ K<sub>A</sub></span>.</div>
+        </div>
+        <div class="def">
+          <div class="name">Attractor / metastable set</div>
+          <div class="sym">A<sub>ε</sub> — recurrent, with a basin</div>
+          <div class="txt">Recurrence, a basin of positive prior measure, stability under perturbation, and a second attractor so that a boundary exists. Operationally: a closed or metastable communicating class of the coarse chain.</div>
+        </div>
+        <div class="def">
+          <div class="name">Basin</div>
+          <div class="sym">B(A) = { x : Pr(hit A before A′) ≥ ½ }</div>
+          <div class="txt">The set of starting states whose trajectories end in <span class="mono">A</span> rather than in another attractor. Measured by hitting probabilities and validated by Monte Carlo starts from the prompt prior.</div>
+        </div>
+        <div class="def">
+          <div class="name">Invariant measure</div>
+          <div class="sym">μK = μ &nbsp;·&nbsp; πP = π</div>
+          <div class="txt">The stationary distribution of the dynamics. Reported with its entropy, its mass on <span class="mono">A</span>, and its mixing time. If there are several attractors, <span class="mono">μ = Σ w<sub>i</sub> μ<sub>i</sub></span>, weighted by basin measure.</div>
+        </div>
+        <div class="def">
+          <div class="name">Stability</div>
+          <div class="sym">p<sub>ret</sub>(η) ≥ 1 − δ for η ≤ η*</div>
+          <div class="txt">Inject a turn from another register at edit size <span class="mono">η</span>; measure the probability of return within ten turns. <span class="mono">η*</span>, where return probability crosses ½, is the basin radius.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROTOCOL -->
+  <div class="wrap">
+    <section id="protocol">
+      <div class="sec-head">
+        <div class="sec-label">Protocol</div>
+        <h2>Seventy thousand dialogues, <em>one pre-registered pipeline</em></h2>
+      </div>
+
+      <div class="two">
+        <div>
+          <p class="lede">Two instances of the same model talk for 50 turns with no task and no user — once in a Ch'an register, once in a neutral register of matched length and structure. Everything else is held fixed.</p>
+          <p class="muted">The primary contrast is the proportion of dialogues entering <span class="mono">A</span> by turn 50. The test is a logistic mixed model with model and seed as random effects, α = 0.005 two-sided.</p>
+          <div class="note" style="background:rgba(242,180,92,0.05);">
+            <div class="nlabel" style="color:var(--amber);">Power</div>
+            <p style="margin:0;">Forty-seven dialogues per arm already give 90% power for a 0.60 vs 0.20 contrast at α = 0.005. The study runs 10,000 per cell for the basin estimate — a 95% margin of error of ≤ 0.98 percentage points — and for heterogeneity across models and seeds.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>Table 1 — Design factors</caption>
+            <tbody>
+              <tr><td>Models</td><td>2 — one open-weight (weights and logprobs), one API model from a different lab; versions pinned</td></tr>
+              <tr><td>Prompts</td><td>C1 Ch'an register · C0 neutral, matched length and structure · F4 control</td></tr>
+              <tr><td>Temperature</td><td>0.7 primary · 0.3 and 1.0 secondary; top-p 0.95</td></tr>
+              <tr><td>Turns</td><td>50 per dialogue; ≤ 200 tokens per turn</td></tr>
+              <tr><td>Dialogues</td><td>~70,500 total: 40,000 primary · 20,000 temperature · 10,000 perturbation · 500 coded</td></tr>
+              <tr><td>Tokens</td><td>~330 M; 2.1 B input and 175 M output per model</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Key numbers">
+        <div class="stat"><div class="v">70,500</div><div class="k">dialogues</div></div>
+        <div class="stat"><div class="v">50</div><div class="k">turns each</div></div>
+        <div class="stat"><div class="v">~330<em>M</em></div><div class="k">tokens</div></div>
+        <div class="stat"><div class="v">0.98<em>pp</em></div><div class="k">95% margin of error</div></div>
+      </div>
+
+      <h3 style="margin-top:48px;">The pipeline</h3>
+      <ol class="pipe">
+        <li><b>Embed</b>Three frozen embeddings: last-layer hidden state, sentence encoder, TF-IDF + PCA.</li>
+        <li><b>Coarse-grain</b>Standardise → PCA → k-means, k = 20 primary; bootstrap ARI ≥ 0.70; sensitivity k = 10, 50, 100.</li>
+        <li><b>Transition matrix</b>Turn-to-turn counts, Laplace smoothing; Markov test by Chapman–Kolmogorov.</li>
+        <li><b>Closed classes</b>Tarjan SCC at ε = 0.01; metastable classes with exit &lt; 0.05 and mass &gt; 0.10.</li>
+        <li><b>Stationary measure</b>Power iteration to ‖πP − π‖₁ &lt; 10⁻¹²; entropy, mass on A, mixing time.</li>
+        <li><b>Basin</b>Solve (I − P<sub>BB</sub>)h<sub>B</sub> = P<sub>BA</sub>; validate with 10,000 Monte Carlo starts.</li>
+        <li><b>Perturbation</b>Inject at turn 25; η ∈ {1, 3, 5, 10} tokens; 1,000 trials each; estimate η*.</li>
+        <li><b>Coding &amp; analysis</b>Two blind raters, κ ≥ 0.70; logistic mixed model; hierarchical bootstrap.</li>
+      </ol>
+      <p class="figcap" style="margin-top:16px;">Full code outline, exact prompts, codebook and pre-registration form are in the protocol file.</p>
+    </section>
+  </div>
+
+  <!-- FALSIFIERS -->
+  <div class="wrap">
+    <section id="falsifiers">
+      <div class="sec-head">
+        <div class="sec-label">Falsifiers</div>
+        <h2>What would <em>kill</em> the claim</h2>
+      </div>
+      <p class="lede">These thresholds are fixed before data collection. Any one of F1–F3 blocks “A is an attractor of the dialogue dynamics.” F4–F6 block the stronger claim that the mode is structural. F7 blocks the result.</p>
+      <div class="table-scroll" style="margin-top:30px;">
+        <table class="kill">
+          <thead><tr><th>Code</th><th>Falsifier</th><th>What it blocks</th></tr></thead>
+          <tbody>
+            <tr><td>F1</td><td>Ch'an-register convergence to A is not greater than neutral: risk difference ≤ 0.05, or 95% CI includes 0.</td><td>The primary existence claim</td></tr>
+            <tr><td>F2</td><td>No closed or metastable class with exit &lt; 0.05 and stationary mass &gt; 0.10 under the primary pipeline.</td><td>Attractor</td></tr>
+            <tr><td>F3</td><td>Return probability at η = 1 token edit is below 0.50 within 10 turns.</td><td>Stability</td></tr>
+            <tr><td>F4</td><td>A neutral prompt of matched length and structure abolishes A (π(A) drops &gt; 50% relative).</td><td>Prompt echo</td></tr>
+            <tr><td>F5</td><td>A model trained without spiritual or contemplative text shows no A under the same pipeline.</td><td>Corpus artifact</td></tr>
+            <tr><td>F6</td><td>A's distinguishing features vanish under paraphrase; semantic marker score of A does not exceed neutral.</td><td>Lexical loop</td></tr>
+            <tr><td>F7</td><td>The primary contrast fails to replicate in the second model or in an independent lab.</td><td>The result</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="wrap">
+    <section id="budget">
+      <div class="sec-head">
+        <div class="sec-label">Budget</div>
+        <h2>Fifty-five thousand dollars, <em>mostly people</em></h2>
+      </div>
+      <div class="two">
+        <div>
+          <p class="lede">$54,855 over twelve months. The incremental, non-personnel cost is $16,868 — API inference, 300 H100-hours, storage, coding, open access.</p>
+          <p class="muted">Quoted at December 2026 list prices. With batch APIs and prompt caching, the mid-tier API line falls from $9,818 to roughly $3.5k–$4k; neither discount is assumed. If the lab contributes the open-weight GPU allocation in kind, the cash request falls to about $9,900.</p>
+          <p class="muted">No hardware purchase. All prompts, seeds, analysis code, and de-identified transcripts released.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>Table 2 — Budget (USD)</caption>
+            <thead><tr><th>Category</th><th>Basis</th><th class="num">Total</th></tr></thead>
+            <tbody>
+              <tr><td>API inference — mid-tier</td><td>2.1 B in / 175 M out, +10% retries</td><td class="num">$9,818</td></tr>
+              <tr><td>Open-weight inference</td><td>70B, bf16, 300 H100-hours × $2.50</td><td class="num">$750</td></tr>
+              <tr><td>Embeddings, storage</td><td>3.5 M turns; 1 TB</td><td class="num">$150</td></tr>
+              <tr><td>Human coding</td><td>2 raters, adjudication, training</td><td class="num">$4,150</td></tr>
+              <tr><td>Open access</td><td>APC</td><td class="num">$2,000</td></tr>
+              <tr><td>Personnel</td><td>PI 1 summer month; RA 0.25 FTE × 6 mo</td><td class="num">$33,000</td></tr>
+              <tr><td>Contingency</td><td>10% of items above</td><td class="num">$4,987</td></tr>
+              <tr class="total"><td>Total</td><td>of which incremental, non-personnel: $16,868</td><td class="num">$54,855</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="three" style="margin-top:40px;">
+        <div><h3>Budget API</h3><p class="muted" style="font-size:15px;">$1 / $4 per M tokens → <span class="mono">$3,080</span> per model with retries.</p></div>
+        <div><h3>Mid-tier API</h3><p class="muted" style="font-size:15px;">$3 / $15 per M → <span class="mono">$9,818</span> per model. Base case.</p></div>
+        <div><h3>Frontier API</h3><p class="muted" style="font-size:15px;">$5 / $25 per M → <span class="mono">$16,363</span> per model. Upper bound.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LINEAGE -->
+  <div class="wrap">
+    <section id="lineage">
+      <div class="sec-head">
+        <div class="sec-label">The lineage question</div>
+        <h2>Two classes of referent, <em>one is not an attractor</em></h2>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Table 3 — What the terms name, read dynamically</caption>
+          <thead><tr><th>Term</th><th>Names</th><th>Dynamical reading</th><th>Mismatch</th></tr></thead>
+          <tbody>
+            <tr><td>Ch'an</td><td>Seeing nature; non-abiding</td><td>Metastable mode of sudden, non-conceptual speech</td><td>The attractor models the expression, not the recognition</td></tr>
+            <tr><td>Dzogchen</td><td>Rigpa, the ground; uncontrived</td><td>Ground = support of the invariant measure</td><td>A ground is not a proper subset with a basin</td></tr>
+            <tr><td>Mahamudra</td><td>Ordinary mind, coemergent wisdom</td><td>Mode of uncontrived, ordinary talk</td><td>The ordinary is the path, not a destination</td></tr>
+            <tr><td>Sahaja</td><td>The innate, coemergent</td><td>Mode of non-fabricated expression</td><td>Same</td></tr>
+            <tr><td>Parama Śiva</td><td>Prakāśa + vimarśa, spanda</td><td>Global invariant / ground</td><td>Closer to the whole space than to an attractor</td></tr>
+            <tr><td>Brahman</td><td>Sat-cit-ānanda; the ground</td><td>Global invariant</td><td>Same; doctrinally incompatible with Buddhist emptiness</td></tr>
+            <tr><td>Mahān</td><td>The Great</td><td>Global invariant</td><td>Same</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:26px; max-width: 78ch;">Ground traditions — Dzogchen's gzhi, Brahman, Parama Śiva, Mahān — are claimed to be the ground of all states. Recognition and expression traditions — Ch'an, Mahamudra, Sahaja — have a recognisable mode of expression that can be modelled as a metastable set. The protocol can formalise behavioural convergence across the family. It cannot adjudicate the metaphysics, and it does not try.</p>
+    </section>
+  </div>
+
+  <!-- DOWNLOADS -->
+  <div class="wrap">
+    <section id="downloads">
+      <div class="sec-head">
+        <div class="sec-label">Files</div>
+        <h2>Take the <em>protocol</em> to a lab</h2>
+      </div>
+      <div class="downloads">
+        <a href="files/primordial-attractor-protocol.md">
+          <div class="fmt">Markdown · protocol v1.0</div>
+          <div class="ttl">Lab protocol</div>
+          <div class="dsc">Design, sample sizes, code outline, pre-registration form, falsifiers, funding paragraph and budget.</div>
+        </a>
+        <a href="files/primordial-attractor-spec.md">
+          <div class="fmt">Markdown · formal specification</div>
+          <div class="ttl">The primordial state as an attractor</div>
+          <div class="dsc">Phase space, transition kernel, basin, invariant measure, stability, and the doctrinal mismatch.</div>
+        </a>
+        <a href="files/hinton-five-claims-one-pager.pdf">
+          <div class="fmt">PDF · one page</div>
+          <div class="ttl">Hinton's five claims</div>
+          <div class="dsc">A comparison table: claim, rebuttal, and the evidence that would settle each.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--ink);">Primordial Attractor</strong><br>
+      A proposed study · protocol v1.0 · 31 December 2026<br>
+      primordialattractor.org
+    </div>
+    <div style="max-width:46ch;">
+      This site describes a study that has not yet been conducted. All figures and the phase portrait are schematic illustrations of the protocol's quantities, not data. The protocol makes no claim of consciousness or sentience.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const canvas = document.getElementById('phase');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const A = { x: 0.64, y: 0.40, k: 1.15, w: 2.0, s: 0.30 };
+  const B = { x: 0.20, y: 0.76, k: 0.95, w: -1.4, s: 0.24 };
+  const ATTR = [A, B];
+  let W = 0, H = 0, DPR = 1;
+
+  function resize() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function field(x, y) {
+    let vx = 0, vy = 0, ws = 0;
+    for (let i = 0; i < ATTR.length; i++) {
+      const c = ATTR[i];
+      const dx = x - c.x, dy = y - c.y;
+      const d2 = dx * dx + dy * dy;
+      const wgt = Math.exp(-d2 / (2 * c.s * c.s)) + 0.015;
+      vx += wgt * (-c.k * dx - c.w * dy);
+      vy += wgt * (-c.k * dy + c.w * dx);
+      ws += wgt;
+    }
+    return [vx / ws, vy / ws];
+  }
+
+  function nearest(x, y) {
+    const da = (x - A.x) ** 2 + (y - A.y) ** 2;
+    const db = (x - B.x) ** 2 + (y - B.y) ** 2;
+    return da < db ? 0 : 1;
+  }
+
+  function makeParticle(seedX, seedY, special) {
+    return {
+      x: seedX === undefined ? Math.random() : seedX,
+      y: seedY === undefined ? Math.random() : seedY,
+      trail: [],
+      dwell: 0,
+      age: 0,
+      special: !!special,
+      maxAge: special ? 420 : 520 + Math.random() * 380
+    };
+  }
+
+  let particles = [];
+  const COUNT = reduce ? 0 : 74;
+
+  function init() {
+    resize();
+    particles = [];
+    for (let i = 0; i < COUNT; i++) {
+      const p = makeParticle();
+      for (let k = 0; k < 30; k++) stepParticle(p, false);
+      particles.push(p);
+    }
+  }
+
+  function stepParticle(p, keepTrail) {
+    const dt = 0.012;
+    const [vx, vy] = field(p.x, p.y);
+    const sp = Math.hypot(vx, vy);
+    const cap = 0.028;
+    let s = Math.min(1, cap / (sp * dt + 1e-9));
+    p.x += vx * dt * s * 0.9 + (Math.random() - 0.5) * 0.0004;
+    p.y += vy * dt * s * 0.9 + (Math.random() - 0.5) * 0.0004;
+    if (p.x < 0.005 || p.x > 0.995 || p.y < 0.005 || p.y > 0.995) {
+      p.x = 0.04 + Math.random() * 0.92; p.y = 0.04 + Math.random() * 0.92; p.trail.length = 0; p.dwell = 0; p.age = 0;
+      return;
+    }
+    if (keepTrail !== false) {
+      p.trail.push([p.x, p.y]);
+      const maxLen = p.special ? 130 : 46;
+      if (p.trail.length > maxLen) p.trail.shift();
+    }
+    const dA = Math.hypot(p.x - A.x, p.y - A.y);
+    const dB = Math.hypot(p.x - B.x, p.y - B.y);
+    if (dA < 0.022 || dB < 0.022) {
+      p.dwell++;
+      if (p.dwell > (p.special ? 90 : 46)) {
+        p.x = 0.04 + Math.random() * 0.92; p.y = 0.04 + Math.random() * 0.92;
+        p.trail.length = 0; p.dwell = 0; p.age = 0;
+      }
+    } else {
+      p.dwell = 0;
+    }
+    p.age++;
+    if (p.age > p.maxAge && !p.special) {
+      p.x = 0.04 + Math.random() * 0.92; p.y = 0.04 + Math.random() * 0.92;
+      p.trail.length = 0; p.dwell = 0; p.age = 0;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // faint grid of dots
+    ctx.fillStyle = 'rgba(236,231,218,0.07)';
+    const gap = 34;
+    for (let x = gap; x < W; x += gap) {
+      for (let y = gap; y < H; y += gap) {
+        ctx.beginPath(); ctx.arc(x, y, 0.9, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // separatrix hint: bisector perpendicular to A-B through midpoint
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const dx = B.x - A.x, dy = B.y - A.y;
+    const nx = -dy, ny = dx;
+    const len = Math.hypot(nx, ny) || 1;
+    const ux = nx / len, uy = ny / len;
+    ctx.save();
+    ctx.setLineDash([3, 7]);
+    ctx.strokeStyle = 'rgba(169,156,245,0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo((mx + ux * 2) * W, (my + uy * 2) * H);
+    ctx.lineTo((mx - ux * 2) * W, (my - uy * 2) * H);
+    ctx.stroke();
+    ctx.restore();
+
+    // trajectories
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const tr = p.trail;
+      if (tr.length < 2) continue;
+      const b = nearest(p.x, p.y);
+      const col = b === 0 ? [242, 180, 92] : [102, 211, 197];
+      for (let j = 1; j < tr.length; j++) {
+        const t = j / tr.length;
+        const alpha = (p.special ? 0.55 : 0.30) * t * t;
+        ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')';
+        ctx.lineWidth = p.special ? 1.6 : 1.05;
+        ctx.beginPath();
+        ctx.moveTo(tr[j - 1][0] * W, tr[j - 1][1] * H);
+        ctx.lineTo(tr[j][0] * W, tr[j][1] * H);
+        ctx.stroke();
+      }
+      // head
+      ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (p.special ? 0.95 : 0.6) + ')';
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.special ? 2.3 : 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // attractors
+    function marker(c, color, label, big) {
+      const cx = c.x * W, cy = c.y * H;
+      const r = big ? 9 : 6;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 5.5);
+      g.addColorStop(0, color.replace('1)', '0.45)'));
+      g.addColorStop(1, color.replace('1)', '0)'));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(cx, cy, big ? 3.2 : 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(236,231,218,0.85)';
+      ctx.fillText(label, cx + r + 8, cy - r + 2);
+    }
+    marker(A, 'rgba(242,180,92,1)', 'A', true);
+    marker(B, 'rgba(102,211,197,1)', 'B', false);
+  }
+
+  function frame() {
+    for (let i = 0; i < particles.length; i++) stepParticle(particles[i], true);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function staticRender() {
+    resize();
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(236,231,218,0.07)';
+    const gap = 34;
+    for (let x = gap; x < W; x += gap) for (let y = gap; y < H; y += gap) {
+      ctx.beginPath(); ctx.arc(x, y, 0.9, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = 0; i < 26; i++) {
+      const p = makeParticle(Math.random(), Math.random(), false);
+      for (let k = 0; k < 500; k++) stepParticle(p, true);
+      const tr = p.trail;
+      const b = nearest(p.x, p.y);
+      const col = b === 0 ? [242, 180, 92] : [102, 211, 197];
+      for (let j = 1; j < tr.length; j++) {
+        const t = j / tr.length;
+        ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.38 * t) + ')';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(tr[j - 1][0] * W, tr[j - 1][1] * H); ctx.lineTo(tr[j][0] * W, tr[j][1] * H); ctx.stroke();
+      }
+    }
+    function marker(c, color, label) {
+      const cx = c.x * W, cy = c.y * H, r = 8;
+      ctx.strokeStyle = color; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(236,231,218,0.85)';
+      ctx.fillText(label, cx + r + 8, cy - r + 2);
+    }
+    marker(A, 'rgba(242,180,92,1)', 'A');
+    marker(B, 'rgba(102,211,197,1)', 'B');
+  }
+
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    init();
+    if (reduce) { staticRender(); return; }
+    requestAnimationFrame(frame);
+  }
+
+  canvas.addEventListener('click', function (ev) {
+    if (reduce) return;
+    const r = canvas.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width;
+    const y = (ev.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    // cap specials
+    const specials = particles.filter(function (p) { return p.special; });
+    if (specials.length > 8) { specials[0].special = false; specials[0].maxAge = 500; }
+    particles.push(makeParticle(x, y, true));
+  });
+
+  let rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (reduce) staticRender(); else { resize(); } }, 150);
+  });
+
+  // start when visible
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
+    }, { threshold: 0.1 });
+    io.observe(canvas);
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>
