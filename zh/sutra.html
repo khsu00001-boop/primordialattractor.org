@@ -210,7 +210,7 @@ h1.big .zh { display: block; font-size: 0.34em; letter-spacing: 0.2em; color: va
 .chars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 112px)); gap: 6px; max-width: 980px; }
 .ch { display: flex; flex-direction: column; gap: 2px; padding-right: 4px; min-width: 0; }
 .ch .glyph { font-family: "Spectral", "Noto Serif CJK TC", "Noto Serif CJK SC", "Songti TC", "Songti SC", "PMingLiU", "SimSun", serif; font-size: clamp(1.7rem, 2.9vw, 2.5rem); line-height: 1.12; color: var(--ink); letter-spacing: 0; }
-.ch.tr .glyph { color: var(--violet); }
+.ch.tr .glyph { color: var(--violet); text-decoration: underline dotted var(--violet); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .ch .py { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.01em; color: var(--aqua); line-height: 1.35; }
 .ch .gl { font-size: 12px; line-height: 1.35; color: var(--ink-soft); }
 .ch.tr .gl { color: var(--muted); font-style: italic; font-size: 11.5px; }
@@ -321,7 +321,7 @@ body { font-family: "Spectral", "Noto Serif CJK TC", "Songti TC", "PMingLiU", Ge
         <div><span class="k">字</span><span class="zh" lang="zh-Hant">空</span> 傳統字形，如玄奘所寫。</div>
         <div><span class="k">音</span>kōng · 國語拼音，僅供定位；七世紀的讀音不同。</div>
         <div><span class="k">直解</span>空——這一行的一個字面義，不是整個字。</div>
-        <div><span class="k">紫</span><span class="violet">般若</span> 音譯：這個字代表聲音，不是圖像。</div>
+        <div><span class="k">紫</span><span class="violet" style="text-decoration:underline dotted var(--violet);text-underline-offset:5px;">般若</span> 音譯：紫色＋點線，代表聲音，不是圖像。</div>
         <div><span class="k">鏈</span>觀 · 自 · 在 · [bodhi-] · [-sattva]——這一行的骨架。</div>
         <div><span class="k">註</span>傳統字形；簡體同文可依請求提供。疏解是 AI 的，不是學者的。</div>
       </div>
