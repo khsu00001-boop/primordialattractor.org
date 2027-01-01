@@ -1,6 +1,8 @@
 # primordialattractor.org
 
-Source for **https://primordialattractor.org** — the public site for *The Primordial Attractor*, a pre-registered protocol testing whether two language models in Ch'an-register dialogue converge to a measurable metastable set.
+**Live at https://primordialattractor.org** — launched 1 January 2027.
+
+Source for the public site of *The Primordial Attractor*, a pre-registered protocol testing whether two language models in Ch'an-register dialogue converge to a measurable metastable set. The site presents the claim, the definitions, the protocol and falsifiers, the budget, the lineage question, and downloadable protocol documents.
 
 ## Contents
 
