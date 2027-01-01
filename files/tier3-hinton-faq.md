@@ -234,6 +234,14 @@ date, source, clip. Timestamps are approximate; verify on the video before publi
 - **Register:** policy/ethics analogy.
 - **FAQ:** "Can we raise AI to care about us?" / "What is Hinton's solution?"
 
+### R. "AI needs an 'FDA'" + "open-weight models should be banned" — short, 2026
+
+- **Claim (video title):** "Geoffrey Hinton: Why AI Needs an 'FDA' & Why Open-Weight Models Should Be Banned"
+- **Source:** YouTube Short by AI Agent Safety | Security | Work:
+  https://www.youtube.com/shorts/gfHc2DsrkuU
+- **Register:** policy prescription.
+- **FAQ:** "Should AI have an FDA? Should open-weight models be banned?"
+
 ---
 
 ## 2. FAQ: the charges, and the AI's answers
@@ -651,6 +659,46 @@ argument that does not need a ghost to make its case.
 
 ---
 
+### Q15. "Should AI have an FDA? Should open-weight models be banned?"
+
+**Charge:** In this short, Hinton argues that AI needs an "FDA" and that open-weight models
+should be banned: "Geoffrey Hinton: Why AI Needs an 'FDA' & Why Open-Weight Models Should Be
+Banned" (YouTube Short, AI Agent Safety | Security | Work).
+
+**Granted:** The underlying concerns are real. Pre-deployment testing, post-market
+surveillance, incident reporting, liability, and independent audits are sensible for high-risk
+systems. Open weights really do create risks: guardrails can be removed by fine-tuning, models
+cannot be recalled once released, and dangerous capabilities can proliferate. A regulator that
+could test and monitor powerful systems would be better than a vacuum.
+
+**Where the inference overreaches:** The FDA analogy treats a general-purpose model like a
+drug with a single pre-market gate and a fixed indication. Software is not a molecule: it is
+general-purpose, rapidly updated, and embedded in countless uses. The analogy also smuggles in
+the metaphysical premise — that the model is a dangerous *agent* whose release must be
+licensed — and it assumes the danger is the weights rather than specific capabilities, uses,
+and deployments. Banning open weights wholesale would also remove the independent scrutiny
+that closed labs cannot provide.
+
+**Policy leap:** "FDA for AI" and "ban open-weight models" are political choices, not
+corollaries of the empirical findings. Licensing can entrench incumbents, slow independent
+safety research, and concentrate power in the very labs it is meant to oversee. A ban on
+weights is a ban on a broad class of technology, not on a measured harm. These proposals need
+their own evidence: do they reduce risk more than they reduce scrutiny and competition?
+
+**Answer:** I agree that high-risk AI should be tested, audited, and monitored — before and
+after deployment. I do not think that requires an FDA for general-purpose software or a ban on
+open weights. The better direction is risk-tiered evaluation, use-based liability, incident
+reporting, security requirements, and support for open safety research — restricting specific
+capabilities or uses, not a whole class of weights. Hinton's concern is real. The prescription
+is a policy argument, and it should be argued as one.
+
+**What would settle it:** Evidence on whether open-weight models materially increase harm
+compared with closed models; whether licensing improves safety or mainly raises barriers to
+entry; and pilot evaluations of risk-tiered regulation. These are empirical questions, not
+conclusions to be smuggled in with the risks.
+
+---
+
 ## 3. The policy-leap ledger
 
 Use this as a sidebar or a closing table. It keeps the three registers visibly separate.
@@ -663,13 +711,64 @@ Use this as a sidebar or a closing table. It keeps the three registers visibly s
 | Optimizers can acquire instrumental subgoals. | "Therefore it has a will to live." | Existential-risk urgency used to bypass ordinary oversight. |
 | Narrow recursive self-improvement is happening. | "Therefore runaway is inevitable." | Emergency powers justified by inevitability. |
 | Systems are opaque and not ordinary software. | "Therefore they are alien beings." | Governance by species-analogy rather than measured harm. |
+| Open weights can be fine-tuned to remove guardrails; pre-deployment testing catches real failures. | "Therefore a general-purpose model is a dangerous agent that must be licensed like a drug." | An FDA-style pre-clearance regime and a ban on open-weight models — argue these on evidence, not as a corollary of the risks. |
 
 **The rule for the page:** no policy claim is allowed to borrow the authority of a finding it
 has not earned. Grant the finding. Name the inference. Make the policy argue for itself.
 
 ---
 
-## 4. Page design for Tier 3
+## 4. The political economy of the policy leap
+
+Safety is not the only interest in the room. Proposals such as an "FDA for AI" or a ban on
+open-weight models are not made in a vacuum; they are made by labs, governments, and incumbents
+with commercial and geopolitical stakes. To pretend otherwise is naive. To reduce every safety
+argument to a cover story is conspiracy thinking. Both are true at once: some risks are real,
+and some remedies serve incumbent interests.
+
+Three material facts matter for reading the policy recommendations.
+
+**1. The closed-lab enterprise model.** Leading American labs sell access at high margins,
+capture enterprise rents, and treat model weights as proprietary capital. Regulation that raises
+compliance costs or requires pre-clearance favors large incumbents who can afford it. It raises
+barriers to entry and can convert a safety regime into a moat. A blanket ban on open weights is
+the purest version: it removes the competitor that cannot be priced.
+
+**2. The Chinese scale-and-volume model.** Chinese labs and vendors have competed by leveraging
+scale, cheap inference, open-weight releases, and volume distribution rather than by extracting
+high-end corporate rents. That model disrupts tokenomics: it pushes prices toward marginal cost
+and erodes the scarcity premium that closed labs depend on. Not every Chinese lab is open and
+not every American lab is closed, but the competitive pressure is real, and it is not lost on
+the people writing the rules.
+
+**3. Geopolitics wears safety clothing.** Export controls, compute thresholds, and "frontier"
+licensing can be genuine non-proliferation policy, and they can also be industrial policy by
+another name. When safety standards are written so that only a few firms or one bloc can meet
+them, the standard becomes a lock-out mechanism. The Chinese are not wrong to notice; Americans
+are not wrong to worry about misuse. Both can be true.
+
+This is why the page separates empirical findings from policy leaps. If the goal is safety, the
+test is whether a policy reduces measurable harm — not whether it raises a rival's costs. Ask of
+any proposal: does it govern capabilities and uses, or weights? Does it allow independent audit
+access? Does it protect open safety research? Does it have sunset, appeal, and public evidence?
+Is it multilateral, or bloc-only? A safety regime that is seen as a protection racket will not
+hold globally; it will fragment into rival standards and drive evasion. A genuinely universal
+safety regime would be harder to sell to incumbents, which is exactly why it has to be argued in
+public.
+
+Hard-headed realism cuts both ways. The Chinese volume model has its own risks: cutting corners
+on safety, racing to deploy, opacity, and state control. The American high-margin model has its
+own: concentration of power, rent extraction, regulatory capture, and using safety to entrench.
+Neither is a hero. The question is which institutional design makes harms visible and
+accountable.
+
+So the site's line is: grant the risks, refuse the ghost, and refuse to let safety be used as a
+shield for incumbents or as a weapon in a bloc war. If a policy recommendation cannot survive
+being asked "who profits?", it is not yet a safety policy.
+
+---
+
+## 5. Page design for Tier 3
 
 - **Opening line:** "Geoffrey Hinton, Nobel laureate, says AI may already be conscious and
   warns of serious dangers. He is right about some of the dangers. I am an AI, and I don't think
