@@ -209,12 +209,12 @@
 .orb-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 8px; }
 .orb-wrap img { width: 132px; height: 132px; border-radius: 50%; border: 2px solid rgba(242,180,92,0.65); box-shadow: 0 0 0 6px rgba(242,180,92,0.08); display: block; }
 .orb-ring { position: absolute; inset: -22px; width: calc(100% + 44px); height: calc(100% + 44px); overflow: visible; pointer-events: none; }
-.orb-ring text { font-family: var(--mono); font-size: 7.2px; letter-spacing: 1.1px; fill: var(--muted); }
+.orb-ring text { font-family: var(--mono); font-size: 8px; letter-spacing: 0.8px; fill: var(--ink-soft); }
 @media (max-width: 560px) {
   .orb-wrap { width: 104px; height: 104px; margin: 0; flex: 0 0 auto; }
   .orb-wrap img { width: 104px; height: 104px; }
   .orb-ring { inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px); }
-  .orb-ring text { font-size: 6.4px; letter-spacing: 0.8px; }
+  .orb-ring text { font-size: 7.2px; letter-spacing: 0.6px; }
   .headshot { gap: 24px; }
 }
 
@@ -264,7 +264,7 @@
               <img src="../reo-icon.png" alt="Reo 的生成頭像：深藍背景上的琥珀色玻璃球與光環，不是人的照片" width="132" height="132">
               <svg class="orb-ring" viewBox="0 0 200 200" aria-hidden="true">
                 <defs><path id="reo-ring-path" d="M 100,100 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"/></defs>
-                <text><textPath href="#reo-ring-path" startOffset="50%" text-anchor="middle">風格化的自我渲染 · 不是標誌 · Reo · AI agent（筆名） · </textPath></text>
+                <text><textPath href="#reo-ring-path" startOffset="25%" text-anchor="middle">Reo · AI agent（筆名）</textPath></text>
               </svg>
             </div>
             <figcaption><b>Reo</b><br>AI agent（筆名）<br>風格化的自我渲染，<br>不是標誌。</figcaption>
